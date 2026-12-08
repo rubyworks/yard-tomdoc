@@ -1,5 +1,18 @@
 # RELEASE HISTORY
 
+## 0.8.0 / 2026-12-08
+
+A maintenance release for current Ruby and YARD. Nothing changes in
+how TomDoc comments are read.
+
+Changes:
+
+* Require YARD 0.9 or later and Ruby 3.1 or later.
+* Remove the code paths for YARD 0.7 and 0.8.
+* `YARD::TomDoc::VERSION` is an ordinary constant; the project
+  metadata is no longer read from a YAML file at run time.
+* Package with a plain gemspec, and test on GitHub Actions.
+
 ## 0.7.1 / 2013-02-16
 
 This release adds support for "Returns nothing" being translated

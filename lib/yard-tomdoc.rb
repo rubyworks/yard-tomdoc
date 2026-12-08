@@ -1,4 +1,6 @@
+require 'yard'
 require 'tomparse'
+require 'yard-tomdoc/version'
 
 module YARD
 
@@ -79,37 +81,25 @@ module YARD
       tomdoc
     end
 
-    # When a constant is missing, see if it is a metadata entry.
-    # Metadata comes from the RubyGem, and fallsback to project index file.
-    #
-    # Arguments
-    #
-    #   name - [Symbol] constant name
-    #
-    # Returns metadata value.
-    def self.const_missing(const_name)
-      name = const_name.to_s.downcase
-      index[name] || super(const_name)
-    end
-
-    # Metadata from the `yard-tomdoc.yml` or `.index` file.
-    #
-    # Returns metadata. [Hash]
-    def self.index
-      @index ||= (
-        require 'yaml'
-        dir  = File.dirname(__FILE__)
-        file = Dir[File.join(dir, "{#{NAME}.yml,../.index}")].first
-        file ? YAML.load_file(file) : {}
-      )
-    end
   end
 
-  if VERSION > '0.8'
-    require 'yard-tomdoc/yard081'
-  elsif VERSION == '0.8'
-    require 'yard-tomdoc/yard080'
-  else
-    require 'yard-tomdoc/yard070'
+  # Plugin parser for parsing TomDoc formatted comments.
+  #
+  class TomDocParser < DocstringParser
+
+    # Parse a comment as TomDoc, creating the YARD tags it implies and
+    # leaving the description as the docstring's text.
+    def parse_content(content)
+      tomdoc = TomDoc.yard_parse(self, content)
+      text   = tomdoc.description.to_s
+
+      # Remove trailing/leading whitespace / newlines
+      @text = text.gsub(/\A[\r\n\s]+|[\r\n\s]+\Z/, '')
+    end
+
+    public :create_tag
   end
+
+  # Set the parser as default when parsing
+  YARD::Docstring.default_parser = TomDocParser
 end

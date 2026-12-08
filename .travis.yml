@@ -1,9 +1,0 @@
----
-language: ruby
-script: "bundle exec rubytest -Ilib -Itest test/unit/"
-rvm:
-  - 1.9.3
-  - rbx-19mode
-  - jruby
-  - jruby-19mode
-
