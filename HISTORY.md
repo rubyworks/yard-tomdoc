@@ -1,6 +1,6 @@
 # RELEASE HISTORY
 
-## 0.8.0 / 2026-12-08
+## 0.8.0 / 2026-12-09
 
 A maintenance release for current Ruby and YARD. Nothing changes in
 how TomDoc comments are read.
