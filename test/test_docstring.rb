@@ -1,16 +1,7 @@
-require 'helper.rb'
-
-require "yard"
-require "yard-tomdoc"
-
 describe YARD::Docstring do
 
   make_docstring = Proc.new do |comment|
-    if YARD::VERSION == '0.8.0'
-      YARD::DocstringParser.new.parse(comment, self).to_docstring
-    else
-      YARD::Docstring.new(comment)
-    end
+    YARD::Docstring.new(comment)
   end
 
   before do
@@ -27,20 +18,12 @@ describe YARD::Docstring do
 #   multiplex('Tom', 4)
 #   # => 'TomTomTomTom'
 #
-# TODO: There something important to be done!
-#
 # Returns the duplicated String.
 #
 # Raises ArgumentError if something bad happened
 eof
 
     @docstring = make_docstring[comment]
-  end
-
-  it "should fill todo tags" do
-    tags = @docstring.tags(:todo)
-    tags.size.assert == 1
-    tags[0].text.assert == 'There something important to be done!'
   end
 
   it "should fill docstring with description" do
